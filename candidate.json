@@ -1,0 +1,51 @@
+{
+  "problem_id": "PC-3171",
+  "slug": "pc-3171-breakout-plasmoid-sheet",
+  "title": "Single-sheet resistivity and inflow sensitivity for plasmoid onset and energy partition in 2.5D Hall-resistive MHD (PC-3171)",
+  "status": "partially_resolved",
+  "verification": "reproducible_stdlib_checker",
+  "scope_limits": [
+    "Isolates a single 2.5D Harris current sheet with fixed ion inertial length d_i=0.006, zero guide field bg=0, zero anomalous resistivity, and zero hyper-resistivity.",
+    "Does not model global multipolar magnetic breakout geometry, two-sheet (breakout plus flare) feedback, rising core flux rope dynamics, coronal eruption onset timing, or CME/SEP acceleration.",
+    "Driven open-boundary domain: energy_drift reflects net Poynting/enthalpy flux across x=+-Lx/2 minus outflow and dissipation, not closed-system energy error.",
+    "Recorded P_B_peak occurs at t=0.08 in all 16 runs and represents the initial Harris-sheet Ohmic diffusion transient rather than a plasmoid-driven impulsive flare peak.",
+    "Two random seeds per (v_drive, S) point and a single grid resolution (320x640) up to t_end=9.0; Lundquist numbers S=1000-8000 are far below coronal values."
+  ],
+  "key_metrics": {
+    "E_B_0": 0.950135,
+    "P_eta_0_over_eta0": 106.8083,
+    "S8000_phi_rec_ratio_strong_over_weak": 2.6216,
+    "S8000_int_Peta_ratio_strong_over_weak": 2.1635,
+    "S8000_dEK_ratio_strong_over_weak": 10.4576,
+    "S8000_MR_late_max_ratio_strong_over_weak": 5.4847
+  },
+  "o_point_onset": {
+    "weak_inflow_v012_S1000_to_S8000": "none (max_N_O = 0 across all 8 runs)",
+    "strong_inflow_v04_S1000_S2000": "none (max_N_O = 0 across all 4 runs)",
+    "strong_inflow_v04_S4000": "transient single O-point: first appearance t = 8.40 (seed 31710001), 8.24 (seed 31710098); max_N_O = 1; end_N_O = 0",
+    "strong_inflow_v04_S8000": "persistent pair of O-points: first appearance t = 6.00 (seed 31710001), 6.64 (seed 31710098); max_N_O = 2; end_N_O = 2"
+  },
+  "references": [
+    {
+      "citation": "H. Ji, W. Daughton, J. Jara-Almonte, A. Le, A. Stanier, and J. Yoo, Nature Reviews Physics 4, 263-282 (2022)",
+      "url": "https://arxiv.org/abs/2202.09004",
+      "doi": "10.1038/s42254-021-00419-x"
+    },
+    {
+      "citation": "P. F. Wyper, B. J. Lynch, C. R. DeVore, P. Kumar, S. K. Antiochos, and L. K. S. Daldorff (2024)",
+      "url": "https://arxiv.org/abs/2409.08126"
+    },
+    {
+      "citation": "P. Kumar, J. T. Karpen, P. F. Wyper, D. Lario, S. K. Antiochos, and C. R. DeVore (2025)",
+      "url": "https://arxiv.org/abs/2509.11326"
+    },
+    {
+      "citation": "P. Kumar, J. T. Karpen, D. Lario, B. J. Lynch, P. F. Wyper, S. K. Antiochos, and P. K. Manoharan (2026)",
+      "url": "https://arxiv.org/abs/2608.23362"
+    },
+    {
+      "citation": "S. K. Antiochos, C. R. DeVore, and J. A. Klimchuk, ApJ 510, 485-493 (1999)",
+      "doi": "10.1086/306563"
+    }
+  ]
+}
