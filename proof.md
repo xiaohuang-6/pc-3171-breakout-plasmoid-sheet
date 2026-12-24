@@ -58,7 +58,61 @@ Every run completed `t_end = 9.0` with `270,900` steps, `114` finite samples, an
 3. **Open-boundary Poynting flux pileup:** For `v_drive = 0.04`, `∫ S_in dt ≈ 1.96–2.31` exceeds `E_B(0) = 0.950135` by more than a factor of 2, so magnetic energy accumulates inside the domain (`ΔE_B < 0`) and `drift` grows up to `1.53`. This is driven boundary work, not a violation of closed-system conservation.
 4. **Energy-partition contrast at `S = 8000`:** Increasing `v_drive` from `0.012` to `0.04` raises `Φ_rec(9.0)` by **2.62×**, `∫ P_η dt` by **2.16×**, `ΔE_K` by **10.46×**, and `max_{t≥1} M_R` by **5.48×**.
 
-## 6. Verified References
+## 6. Numerical Dissipation Audit, Rusanov Sensitivity, `S = 16000` Extension, and Reduced Two-Sheet Breakout Mapping
+
+### 6.1 Exact Numerical Dissipation vs. Physical `η₀` and `ν` (`solve.cpp` Lines 447–494)
+
+In the upstream inflow (`ρ₀ = 1.0`, `B₀ = 1.0`, `β₀ = 0.2`, `γ = 5/3`, `c_f = √(7/6) = 1.080123`, `|v| ≈ 0`), `solve.cpp` applies explicit Laplacian stabilization:
+- Continuity and internal energy (`ρ, u`, L452–453, L485–486): `(D_ρ + d_rus) ∇²`, with `D_ρ = 2.0×10⁻⁴`.
+- Momentum (`m_x, m_y, m_z`, L469–475): `(ν ρ + d_rus) ∇²`, with `ν = 5.0×10⁻⁴`.
+- Out-of-plane field `B_z` (L492–494): `d_bz ∇² B_z`, with `d_bz = 0.25 d_rus`.
+- In-plane flux `ψ` (L489): **no** Rusanov diffusion (`∂_t ψ = -E_z`, physical `η₀ J_z` only).
+
+| Grid | `rusanov` | `S` | `η₀` | `d_rus` (upstream) | `d_rus / η₀` | `d_rus / ν` | `d_bz` (upstream) | `d_bz / η₀` |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `320×640` (orig.) | `0.15` | 4000 | `2.500e-4` | `2.532e-4` | **1.01×** | **0.51×** | `6.329e-5` | 0.25× |
+| `320×640` (orig.) | `0.15` | 8000 | `1.250e-4` | `2.532e-4` | **2.03×** | **0.51×** | `6.329e-5` | 0.51× |
+| `320×640` (ext.) | `0.05` | 4000 | `2.500e-4` | `8.438e-5` | 0.34× | 0.17× | `2.110e-5` | 0.08× |
+| `320×640` (ext.) | `0.05` | 8000 | `1.250e-4` | `8.438e-5` | 0.68× | 0.17× | `2.110e-5` | 0.17× |
+| `320×640` (ext.) | `0.05` | 16000 | `6.250e-5` | `8.438e-5` | **1.35×** | 0.17× | `2.110e-5` | 0.34× |
+| `640×1280` (queued) | `0.15` | 4000 | `2.500e-4` | `1.266e-4` | 0.51× | 0.25× | `3.164e-5` | 0.13× |
+| `640×1280` (queued) | `0.15` | 8000 | `1.250e-4` | `1.266e-4` | 1.01× | 0.25× | `3.164e-5` | 0.25× |
+
+*(Inside the Alfvénic outflow where `|v| ~ 1`, `w_s = |v| + c_f` is roughly `2×` larger than upstream, doubling `d_rus` and `d_bz` locally.)*
+
+### 6.2 Extended Rusanov-Sensitivity and `S = 16000` Runs (`320×640`, `v_drive = 0.04`, `d_i = 0.006`, `ν = 5×10⁻⁴`, seed `31710001`)
+
+Using the parameterized wrapper `data/solve_mhd_ext.cpp.gz` (identical physics and RHS to `solve.cpp.gz`), we tested cutting `rusanov` from `0.15` to `0.05` and `0.00`, and extended to `S = 16000` (`data/ext_*.json.gz`):
+
+| Archive / Setting | `S` | `rusanov` | `t_on` | `max N_O` | `end N_O` | `J_max` | `δ_eff,min` | `Φ_rec(9)` | `max_{t≥1} M_R` | `ΔE_B` | `ΔE_K` |
+|---|---:|---:|:---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `results_6.json.gz` (s0) | 4000 | `0.15` | `8.40` | **1** | 0 | 125.50 | 0.03745 | 0.08474 | 0.03406 | −1.55192 | 0.02307 |
+| `ext_320_S4000_rus005.json.gz` | 4000 | `0.05` | none | **0** | 0 | 127.83 | 0.03745 | 0.08129 | 0.03418 | −1.64376 | 0.01822 |
+| `results_7.json.gz` (s0) | 8000 | `0.15` | `6.00` | **2** | 2 | 172.39 | 0.02699 | 0.08655 | 0.05214 | −1.67363 | 0.02637 |
+| `ext_320_S8000_rus005.json.gz` | 8000 | `0.05` | `7.76` | **1** | 1 | 203.01 | 0.02618 | 0.08503 | 0.04389 | −1.76475 | 0.02297 |
+| `ext_320_S8000_rus000.json.gz` | 8000 | `0.00` | `8.40` | **1** | 1 | 217.95 | 0.02564 | 0.08301 | 0.05150 | −1.85330 | 0.08581 |
+| `ext_320_S16000_rus005.json.gz` | 16000 | `0.05` | `4.48` | **5** | 4 | 262.07 | 0.02200 | 0.11481 | **0.21009** | −1.78335 | 0.03937 |
+
+**Honest key finding:** Global reconnected flux `Φ_rec(9)` at `S = 8000` is robust to **4.1%** across `rus = 0.15 → 0.05 → 0.00` (`0.08655 → 0.08503 → 0.08301`), and sheet thinning sharpens monotonically (`J_max: 172.39 → 203.01 → 217.95`; `δ_eff,min: 0.02699 → 0.02618 → 0.02564`). However, **exact O-point onset times and counts at `320×640` are materially sensitive to Rusanov/`d_bz` stabilization**:
+- At `S = 4000`, the marginal transient single island (`t = 8.40` at `rus = 0.15`) **disappears** (`max N_O = 0`) at `rus = 0.05`.
+- At `S = 8000`, O-point formation **persists even at `rus = 0.00`** (`max N_O = 1, end N_O = 1`), but onset shifts from `t = 6.00` (`rus = 0.15`, `max N_O = 2`) to `t = 7.76` (`rus = 0.05`, `max N_O = 1`) and `t = 8.40` (`rus = 0.00`, `max N_O = 1`), while `rus = 0.00` introduces elevated grid-scale kinetic-energy noise (`ΔE_K = 0.08581` vs. `0.02297`).
+- At `S = 16000` (`rus = 0.05`), the sheet enters a vigorous multi-plasmoid regime (`t_on = 4.48`, `max N_O = 5`, `end N_O = 4`, `N_X = 1`), boosting peak reconnection rate to **`M_R = 0.21009`** (`4.8×` above `S = 8000, rus = 0.05`).
+- **Remaining blocker:** Refined `640×1280` runs at `S = 4000, 8000` (~2.64 h each on 128 CPU threads) remain queued and not yet complete.
+
+### 6.3 Reduced Coupled Two-Sheet Breakout Timing Illustration (`data/breakout_two_sheet_ode.py.gz`)
+
+Explicitly **not** a 2.5D multipolar MHD simulation: to map our measured single-sheet reconnection rates `M_R` and onset delays `t_on` onto the physical quantities PC-3171 asks about (rapid-rise onset `t_rise` vs. flare energy-release timing `t_half_E` and total reconnected flare flux `Φ_fl`), `breakout_two_sheet_ode.py.gz` integrates a minimal two-sheet ODE with base rate `M_br = M_fl = 0.01504` (`S = 8000, v_drive = 0.012`), switching the flare sheet to the measured plasmoid-regime rate after delay `t_on` once `v_core ≥ 0.025`:
+
+| Case | `M_fl,plasmoid` | Delay `t_on` | `t_rise` (`v_core ≥ 0.15`) | `t_half_E` (`Φ_fl ≥ 0.5`) | `Φ_fl(80)` |
+|---|---:|---:|---:|---:|---:|
+| No plasmoids (`S=8000, v=0.012`) | none | none | 22.16 | 33.24 | 1.2032 |
+| `S = 8000, rus = 0.05` (s0) | `0.04389` | `7.76` | 22.16 | 28.54 | 2.7585 |
+| `S = 8000, rus = 0.15` (s0) | `0.05214` | `6.00` | 22.16 | 26.90 | 3.2684 |
+| `S = 16000, rus = 0.05` (s0) | `0.21009` | `4.48` | 22.16 | 23.55 | 12.3580 |
+
+In this reduced coupling, rapid-rise initiation `t_rise` is set by overlying breakout-sheet flux removal before flare plasmoids trigger, whereas flare-sheet plasmoid onset compresses `t_half_E` from `33.24` to `23.55` (`−29.2%`) and amplifies flare flux release by up to `10.3×`.
+
+## 7. Verified References
 
 1. S. K. Antiochos, C. R. DeVore, and J. A. Klimchuk, *A Model for Solar Coronal Mass Ejections*, ApJ **510**, 485–493 (1999), DOI: `10.1086/306563`.
 2. H. Ji, W. Daughton, J. Jara-Almonte, A. Le, A. Stanier, and J. Yoo, *Magnetic reconnection in the era of exascale computing and multiscale experiments*, Nature Reviews Physics **4**, 263–282 (2022), `arXiv:2202.09004`.

@@ -237,6 +237,54 @@
       "raw_bytes": 37373,
       "raw_sha256": "a9067d54876dda2a51e0129b369d76d8de51d6d4d810fc3918e5ab165690e2e0",
       "note": "Two comment-only lines anonymized from original solver source; executable code is unchanged."
+    },
+    {
+      "file": "ext_320_S4000_rus005.json.gz",
+      "gz_bytes": 10074,
+      "gz_sha256": "14075d98bb87865d83e1928b92d3d55477f6b056dbf26c37f3fdff64707eb0cd",
+      "raw_bytes": 32916,
+      "raw_sha256": "004236d851db028380ca292676a6bc549e3d76981a40143ee23acb1d742939e9",
+      "note": "S=4000, v=0.04, d_i=0.006, nu=5e-4, rus=0.05, seed=31710001"
+    },
+    {
+      "file": "ext_320_S8000_rus005.json.gz",
+      "gz_bytes": 10068,
+      "gz_sha256": "9b5de197bedff15b897bc8637e49f9afd38ddba20931c97f0704da327d46c563",
+      "raw_bytes": 32893,
+      "raw_sha256": "4f7e5d3da11191f797c7d1bba08f18dea064da40f4e907e203cbf4e890fb64de",
+      "note": "S=8000, v=0.04, d_i=0.006, nu=5e-4, rus=0.05, seed=31710001"
+    },
+    {
+      "file": "ext_320_S8000_rus000.json.gz",
+      "gz_bytes": 10040,
+      "gz_sha256": "62e629363541639df70fc740f80627271fe5605510f09bfc46784d83df3bd041",
+      "raw_bytes": 32859,
+      "raw_sha256": "f92894482377cd924915d0c333218557eba9f165b7acdb99aa4d14d43358c147",
+      "note": "S=8000, v=0.04, d_i=0.006, nu=5e-4, rus=0.00, seed=31710001"
+    },
+    {
+      "file": "ext_320_S16000_rus005.json.gz",
+      "gz_bytes": 10181,
+      "gz_sha256": "b014ce44a4ce9f9e543f3dc6f6fd91aad5c4295c5549335b52fb2f985d7dada3",
+      "raw_bytes": 32908,
+      "raw_sha256": "234b6dab7b70e1eb079fbf259a5a28a14e870d295d10debc8e9906b380604835",
+      "note": "S=16000, v=0.04, d_i=0.006, nu=5e-4, rus=0.05, seed=31710001"
+    },
+    {
+      "file": "solve_mhd_ext.cpp.gz",
+      "gz_bytes": 10062,
+      "gz_sha256": "8e9ac03328f4ddbe7d17be44adf98b9f2a852b891883ac089cdd838888c99d58",
+      "raw_bytes": 38772,
+      "raw_sha256": "3c8aa832fd60c809e1c9fb899998a33dd535f1b67adc56da1a83c5e1f4be1893",
+      "note": "Parameterized wrapper around solve.cpp adding --custom --rusanov --nu --v-drive --D-rho and logging Pm, d_rus_up, d_bz_up."
+    },
+    {
+      "file": "breakout_two_sheet_ode.py.gz",
+      "gz_bytes": 1180,
+      "gz_sha256": "cb88a3d755a5dfa5ccf8e4c6d30cc32e1f8f1386376628537deb795b5d606a18",
+      "raw_bytes": 2975,
+      "raw_sha256": "babcbcfd182700cdb1497d7c21ec0b2f252b2825ad5bd7be003245a4320c0c22",
+      "note": "Minimal reduced coupled two-sheet breakout timing ODE model (illustrative only, NOT full 2.5D multipolar MHD)."
     }
   ]
 }

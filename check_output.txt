@@ -1,5 +1,5 @@
 PC-3171 VERIFICATION SUMMARY
-Manifest: 10/10 gzipped payloads verified (gz + raw SHA-256 exact)
+Manifest: 16/16 gzipped payloads verified (gz + raw SHA-256 exact)
 Scope: Single-sheet 2.5D compressible resistive+Hall MHD (d_i=0.006, bg=0, nx=320, ny=640, t_end=9.0)
 Table: task | v_drive | S | eta0 | first_NO (s0,s1) | max_NO (s0,s1) | end_NO | dEB_mean | int_Sin_mean | int_Peta_mean | dEK_mean | Phi_rec_mean | MR_late_max_mean | Jmax_mean | d_min_mean
   0 | 0.012 | 1000 | 0.001000 | (none,none) | (0,0) | (0,0) | +0.11289 | 0.36391 | 0.36213 | 0.00365 | 0.00571 | 0.01639 | 40.09 | 0.03745
@@ -13,4 +13,25 @@ Table: task | v_drive | S | eta0 | first_NO (s0,s1) | max_NO (s0,s1) | end_NO | 
 Invariants: E_B_0=0.950135, P_eta(0)/eta0=106.8083
 S=8000 strong/weak (v_drive 0.04 vs 0.012): Phi_rec=2.6216x, int_Peta=2.1635x, dE_K=10.4576x, MR_late_max=5.4847x
 O-point onset: tasks 0-5 none; task 6 brief single O-point (t=8.40, 8.24; exit by t=9.0); task 7 persistent pair (t=6.00, 6.64; end_NO=2)
+
+Numerical dissipation audit (upstream c_f=1.080123, nu=5.0e-4, D_rho=2.0e-4):
+  320x 640 rus=0.15 S= 4000: d_rus=2.532e-04 (1.01*eta0, 0.51*nu) d_bz=6.329e-05 (0.25*eta0)
+  320x 640 rus=0.15 S= 8000: d_rus=2.532e-04 (2.03*eta0, 0.51*nu) d_bz=6.329e-05 (0.51*eta0)
+  320x 640 rus=0.05 S= 4000: d_rus=8.438e-05 (0.34*eta0, 0.17*nu) d_bz=2.110e-05 (0.08*eta0)
+  320x 640 rus=0.05 S= 8000: d_rus=8.438e-05 (0.68*eta0, 0.17*nu) d_bz=2.110e-05 (0.17*eta0)
+  320x 640 rus=0.05 S=16000: d_rus=8.438e-05 (1.35*eta0, 0.17*nu) d_bz=2.110e-05 (0.34*eta0)
+  640x1280 rus=0.15 S= 4000: d_rus=1.266e-04 (0.51*eta0, 0.25*nu) d_bz=3.164e-05 (0.13*eta0)
+  640x1280 rus=0.15 S= 8000: d_rus=1.266e-04 (1.01*eta0, 0.25*nu) d_bz=3.164e-05 (0.25*eta0)
+
+Extended Rusanov-sensitivity and S=16000 runs (320x640, v_drive=0.04, d_i=0.006, nu=5e-4, seed=31710001):
+  ext_320_S4000_rus005.json.gz   S= 4000 rus=0.05 t_on=none maxNO=0 endNO=0 Jmax=127.83 d_min=0.03745 Phi=0.08129 MR_late=0.03418 dEB=-1.64376 dEK=0.01822
+  ext_320_S8000_rus005.json.gz   S= 8000 rus=0.05 t_on=7.76 maxNO=1 endNO=1 Jmax=203.01 d_min=0.02618 Phi=0.08503 MR_late=0.04389 dEB=-1.76475 dEK=0.02297
+  ext_320_S8000_rus000.json.gz   S= 8000 rus=0.00 t_on=8.40 maxNO=1 endNO=1 Jmax=217.95 d_min=0.02564 Phi=0.08301 MR_late=0.05150 dEB=-1.85330 dEK=0.08581
+  ext_320_S16000_rus005.json.gz  S=16000 rus=0.05 t_on=4.48 maxNO=5 endNO=4 Jmax=262.07 d_min=0.02200 Phi=0.11481 MR_late=0.21009 dEB=-1.78335 dEK=0.03937
+
+Reduced two-sheet breakout ODE (illustrative only, NOT full 2.5D multipolar MHD):
+  no_plasmoid   : t_rise=22.16, t_half_E=33.24, Phi_fl_final=1.2032
+  S8k_rus005_s0 : t_rise=22.16, t_half_E=28.54, Phi_fl_final=2.7585
+  S8k_rus015_s0 : t_rise=22.16, t_half_E=26.90, Phi_fl_final=3.2684
+  S16k_rus005_s0: t_rise=22.16, t_half_E=23.55, Phi_fl_final=12.3580
 STATUS: PASS

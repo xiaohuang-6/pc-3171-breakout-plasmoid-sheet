@@ -9,8 +9,26 @@
     "Does not model global multipolar magnetic breakout geometry, two-sheet (breakout plus flare) feedback, rising core flux rope dynamics, coronal eruption onset timing, or CME/SEP acceleration.",
     "Driven open-boundary domain: energy_drift reflects net Poynting/enthalpy flux across x=+-Lx/2 minus outflow and dissipation, not closed-system energy error.",
     "Recorded P_B_peak occurs at t=0.08 in all 16 runs and represents the initial Harris-sheet Ohmic diffusion transient rather than a plasmoid-driven impulsive flare peak.",
-    "Two random seeds per (v_drive, S) point and a single grid resolution (320x640) up to t_end=9.0; Lundquist numbers S=1000-8000 are far below coronal values."
+    "Two random seeds per (v_drive, S) point in original 320x640 runs; refined 640x1280 runs at S=4000, 8000 remain queued and not yet complete. Exact O-point onset/counts at 320x640 are sensitive to Rusanov/d_bz stabilization (S=4000 drops 1->0 at rus=0.05; S=8000 shifts t_on 6.00->7.76->8.40 and max_N_O 2->1->1 across rus=0.15->0.05->0.00)."
   ],
+  "numerical_dissipation_and_extensions": {
+    "upstream_cf": 1.080123,
+    "d_rus_320_r015": 2.53154e-4,
+    "d_bz_320_r015": 6.32885e-5,
+    "d_rus_320_r005": 8.43846e-5,
+    "d_bz_320_r005": 2.10962e-5,
+    "d_rus_640_r015": 1.26577e-4,
+    "S4000_rus005_max_NO": 0,
+    "S8000_rus005_max_NO": 1,
+    "S8000_rus005_t_on": 7.76,
+    "S8000_rus000_max_NO": 1,
+    "S8000_rus000_t_on": 8.40,
+    "S16000_rus005_max_NO": 5,
+    "S16000_rus005_end_NO": 4,
+    "S16000_rus005_t_on": 4.48,
+    "S16000_rus005_MR_peak": 0.210088,
+    "grid_640x1280_status": "queued_pending"
+  },
   "key_metrics": {
     "E_B_0": 0.950135,
     "P_eta_0_over_eta0": 106.8083,

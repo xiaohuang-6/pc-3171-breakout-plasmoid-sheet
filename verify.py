@@ -50,8 +50,8 @@ def main() -> None:
 
     if manifest.get("problem_id") != "PC-3171":
         fail("manifest problem_id mismatch")
-    if len(manifest.get("files", [])) != 10:
-        fail(f"expected 10 archived files in manifest, got {len(manifest.get('files', []))}")
+    if len(manifest.get("files", [])) != 16:
+        fail(f"expected 16 archived files in manifest, got {len(manifest.get('files', []))}")
 
     # 1. Verify byte-level hashes for all .gz files and their decompressed payloads
     for entry in manifest["files"]:
@@ -83,7 +83,7 @@ def main() -> None:
     e_b_0_all = []
 
     print("PC-3171 VERIFICATION SUMMARY")
-    print("Manifest: 10/10 gzipped payloads verified (gz + raw SHA-256 exact)")
+    print("Manifest: 16/16 gzipped payloads verified (gz + raw SHA-256 exact)")
     print("Scope: Single-sheet 2.5D compressible resistive+Hall MHD (d_i=0.006, bg=0, nx=320, ny=640, t_end=9.0)")
     print("Table: task | v_drive | S | eta0 | first_NO (s0,s1) | max_NO (s0,s1) | end_NO | dEB_mean | int_Sin_mean | int_Peta_mean | dEK_mean | Phi_rec_mean | MR_late_max_mean | Jmax_mean | d_min_mean")
 
@@ -334,6 +334,86 @@ def main() -> None:
     print(f"Invariants: E_B_0={e_b_0_all[0]:.6f}, P_eta(0)/eta0={p_eta_0_ratios[0]:.4f}")
     print(f"S=8000 strong/weak (v_drive 0.04 vs 0.012): Phi_rec={phi_ratio_s8000:.4f}x, int_Peta={peta_ratio_s8000:.4f}x, dE_K={dek_ratio_s8000:.4f}x, MR_late_max={mr_ratio_s8000:.4f}x")
     print("O-point onset: tasks 0-5 none; task 6 brief single O-point (t=8.40, 8.24; exit by t=9.0); task 7 persistent pair (t=6.00, 6.64; end_NO=2)")
+
+    # 5. Analytical upstream numerical dissipation audit (solve.cpp L447-494, beta0=0.2, gamma=5/3, rho=1, B=1)
+    cf_up = math.sqrt((5.0 / 3.0) * 0.1 + 1.0)
+    print(f"\nNumerical dissipation audit (upstream c_f={cf_up:.6f}, nu=5.0e-4, D_rho=2.0e-4):")
+    for nx_g, rus, S_g in [(320, 0.15, 4000), (320, 0.15, 8000), (320, 0.05, 4000), (320, 0.05, 8000), (320, 0.05, 16000), (640, 0.15, 4000), (640, 0.15, 8000)]:
+        dx_g = 1.0 / nx_g
+        eta_g = 1.0 / S_g
+        d_rus = rus * 0.5 * cf_up * dx_g
+        d_bz = 0.25 * d_rus
+        print(f"  {nx_g:3d}x{2*nx_g:4d} rus={rus:.2f} S={S_g:5d}: d_rus={d_rus:.3e} ({d_rus/eta_g:.2f}*eta0, {d_rus/5e-4:.2f}*nu) d_bz={d_bz:.3e} ({d_bz/eta_g:.2f}*eta0)")
+
+    # 6. Validate 4 extended Rusanov-sensitivity & S=16000 runs (seed 31710001)
+    ext_specs = [
+        ("ext_320_S4000_rus005.json.gz", 4000, 0.05, 0, 0),
+        ("ext_320_S8000_rus005.json.gz", 8000, 0.05, 1, 1),
+        ("ext_320_S8000_rus000.json.gz", 8000, 0.00, 1, 1),
+        ("ext_320_S16000_rus005.json.gz", 16000, 0.05, 5, 4),
+    ]
+    print("\nExtended Rusanov-sensitivity and S=16000 runs (320x640, v_drive=0.04, d_i=0.006, nu=5e-4, seed=31710001):")
+    ext_rates = {}
+    for efn, exp_s, exp_r, exp_maxno, exp_endno in ext_specs:
+        with gzip.open(os.path.join(DATA_DIR, efn), "rt", encoding="utf-8") as f:
+            ed = json.load(f)
+        ep = ed["params"]
+        if not close(ep["S"], exp_s, 1e-6) or not close(ep["rusanov"], exp_r, 1e-9):
+            fail(f"{efn}: param mismatch")
+        if not close(ep["d_rus_up"], exp_r * 0.5 * cf_up / 320.0, 1e-6):
+            fail(f"{efn}: d_rus_up mismatch")
+        es0 = ed["seeds"][0]
+        if not es0["converged_ok"] or es0["steps"] != 270900 or len(es0["series"]) != 114:
+            fail(f"{efn}: convergence/steps/samples mismatch")
+        ser = es0["series"]
+        mr_late = max(float(r["M_R"]) for r in ser if float(r["t"]) >= 1.0)
+        d_ek = float(ser[-1]["E_K"]) - float(ser[0]["E_K"])
+        no_ts = [float(r["t"]) for r in ser if r["N_O"] > 0]
+        t_on = no_ts[0] if no_ts else None
+        if es0["max_N_O"] != exp_maxno or int(ser[-1]["N_O"]) != exp_endno:
+            fail(f"{efn}: O-point count mismatch got max={es0['max_N_O']} end={ser[-1]['N_O']}")
+        ext_rates[efn] = (mr_late, t_on)
+        print(f"  {efn:30s} S={exp_s:5d} rus={exp_r:.2f} t_on={fmt_no(t_on):>4s} maxNO={es0['max_N_O']} endNO={ser[-1]['N_O']} Jmax={es0['J_max_overall']:.2f} d_min={es0['delta_eff_min']:.5f} Phi={es0['Phi_rec_final']:.5f} MR_late={mr_late:.5f} dEB={es0['delta_E_B']:+.5f} dEK={d_ek:.5f}")
+
+    # 7. Verify reduced two-sheet breakout timing ODE (illustrative only, NOT full 2.5D multipolar MHD)
+    def run_ode(mb, mf, mpl=None, delay=0.0):
+        po, pf, vc, t, t_ps, t_r, t_h = 0.5, 0.0, 0.0, 0.0, None, None, None
+        while t < 80.0:
+            mbr = mb * (1.0 + 2.0 * vc)
+            if mpl is not None and vc >= 0.025:
+                if t_ps is None:
+                    t_ps = t
+                act = (t - t_ps) >= delay
+            else:
+                act = False
+            mfl = mpl if act else mf
+            po = max(0.0, po - mbr * 0.01)
+            pf += mfl * 0.01
+            drv = max(0.0, 1.0 - po / 0.25)
+            vc = max(0.0, vc + (0.4 * drv + 1.5 * mfl * drv - 0.8 * vc) * 0.01)
+            if t_r is None and vc >= 0.15:
+                t_r = t
+            if t_h is None and pf >= 0.5:
+                t_h = t
+            t += 0.01
+        return t_r, t_h, pf
+
+    mr_weak = shard_summaries[3]["MR_late_max_mean"]
+    with gzip.open(os.path.join(DATA_DIR, "results_7.json.gz"), "rt", encoding="utf-8") as f:
+        r7_s0 = json.load(f)["seeds"][0]
+    mr_r7 = max(float(r["M_R"]) for r in r7_s0["series"] if float(r["t"]) >= 1.0)
+    ton_r7 = next(float(r["t"]) for r in r7_s0["series"] if r["N_O"] > 0)
+    tr0, th0, pf0 = run_ode(mr_weak, mr_weak)
+    tr1, th1, pf1 = run_ode(mr_weak, mr_weak, ext_rates["ext_320_S8000_rus005.json.gz"][0], ext_rates["ext_320_S8000_rus005.json.gz"][1])
+    tr2, th2, pf2 = run_ode(mr_weak, mr_weak, mr_r7, ton_r7)
+    tr3, th3, pf3 = run_ode(mr_weak, mr_weak, ext_rates["ext_320_S16000_rus005.json.gz"][0], ext_rates["ext_320_S16000_rus005.json.gz"][1])
+    if not (th3 < th2 < th1 < th0 and pf3 > pf2 > pf1 > pf0):
+        fail("Reduced two-sheet ODE ordering check failed")
+    print("\nReduced two-sheet breakout ODE (illustrative only, NOT full 2.5D multipolar MHD):")
+    print(f"  no_plasmoid   : t_rise={tr0:.2f}, t_half_E={th0:.2f}, Phi_fl_final={pf0:.4f}")
+    print(f"  S8k_rus005_s0 : t_rise={tr1:.2f}, t_half_E={th1:.2f}, Phi_fl_final={pf1:.4f}")
+    print(f"  S8k_rus015_s0 : t_rise={tr2:.2f}, t_half_E={th2:.2f}, Phi_fl_final={pf2:.4f}")
+    print(f"  S16k_rus005_s0: t_rise={tr3:.2f}, t_half_E={th3:.2f}, Phi_fl_final={pf3:.4f}")
     print("STATUS: PASS")
 
 

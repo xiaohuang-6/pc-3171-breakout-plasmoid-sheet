@@ -18,13 +18,18 @@ Using 16 completed 2.5D compressible resistive + Hall-MHD simulations (4 Lundqui
    - Kinetic-energy gain `ΔE_K`: `0.02959` vs. `0.00283` (**10.46×**).
    - Late-time peak reconnection rate `max_{t≥1} M_R`: `0.08249` vs. `0.01504` (**5.48×**).
 
+4. **Numerical dissipation audit, Rusanov sensitivity & `S = 16000` extension (`ext_*.json.gz`):**
+   - Upstream numerical diffusivities (`solve.cpp` L447–494, `c_f = 1.080123`): at `320×640, rusanov = 0.15`, `d_rus = 2.532e-4` (`1.01× η₀` at `S=4000`, `2.03× η₀` at `S=8000`, `0.51× ν`) and `d_bz = 6.329e-5` (`0.25×, 0.51× η₀`); `ψ` has no Rusanov term.
+   - Cutting `rusanov = 0.15 → 0.05` (seed `31710001`, `320×640`) eliminates the marginal `S = 4000` transient island (`max N_O: 1 → 0`), while `S = 8000` retains a persistent O-point even at `rus = 0.00` (`max N_O = 1, end N_O = 1`, `t_on: 6.00 → 7.76 → 8.40`, `Φ_rec` within `4.1%`, `rus = 0.00` noisy in `ΔE_K`). Extending to `S = 16000, rus = 0.05` produces vigorous multi-plasmoid reconnection (`t_on = 4.48`, `max N_O = 5`, `end N_O = 4`, `M_R_peak = 0.21009`).
+5. **Illustrative reduced two-sheet breakout ODE (`data/breakout_two_sheet_ode.py.gz`):** Maps measured single-sheet rates into breakout `t_rise` (set by overlying removal) vs. flare `t_half_E` (`33.24 → 28.54 → 23.55`). Explicitly **not** a global 2.5D multipolar MHD simulation.
+
 ## What this submission does NOT resolve
 
 This is a **single-sheet** sensitivity experiment. It does **not** include:
 - A multipolar magnetic breakout geometry or overlying coronal null point.
-- Coupled breakout + flare two-sheet feedback or a rising core flux rope.
+- Coupled breakout + flare two-sheet feedback or a rising core flux rope in full MHD.
 - Eruption onset timing relative to CME acceleration, shock formation, or SEP injection.
-- Grid-refinement convergence, anomalous/hyper-resistive closures, nonzero guide field, or coronal Lundquist numbers (`S ~ 10¹²`).
+- Completed `640×1280` grid-refinement runs (queued, not yet finished), anomalous/hyper-resistive closures, nonzero guide field, or coronal Lundquist numbers (`S ~ 10¹²`).
 
 ## Important interpretive notes
 
