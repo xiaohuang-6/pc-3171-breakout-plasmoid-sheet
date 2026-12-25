@@ -1,18 +1,19 @@
 PC-3171 VERIFICATION SUMMARY
-Manifest: 16/16 gzipped payloads verified (gz + raw SHA-256 exact)
+Manifest: 23/23 gzipped payloads verified (gz + raw SHA-256 exact)
 Scope: Single-sheet 2.5D compressible resistive+Hall MHD (d_i=0.006, bg=0, nx=320, ny=640, t_end=9.0)
-Table: task | v_drive | S | eta0 | first_NO (s0,s1) | max_NO (s0,s1) | end_NO | dEB_mean | int_Sin_mean | int_Peta_mean | dEK_mean | Phi_rec_mean | MR_late_max_mean | Jmax_mean | d_min_mean
-  0 | 0.012 | 1000 | 0.001000 | (none,none) | (0,0) | (0,0) | +0.11289 | 0.36391 | 0.36213 | 0.00365 | 0.00571 | 0.01639 | 40.09 | 0.03745
-  1 | 0.012 | 2000 | 0.000500 | (none,none) | (0,0) | (0,0) | -0.03333 | 0.38487 | 0.24528 | 0.00222 | 0.02047 | 0.01358 | 40.09 | 0.03745
-  2 | 0.012 | 4000 | 0.000250 | (none,none) | (0,0) | (0,0) | -0.12001 | 0.39764 | 0.16377 | 0.00258 | 0.03132 | 0.01500 | 54.68 | 0.03745
-  3 | 0.012 | 8000 | 0.000125 | (none,none) | (0,0) | (0,0) | -0.18054 | 0.40514 | 0.10680 | 0.00283 | 0.03468 | 0.01504 | 86.27 | 0.03745
-  4 | 0.040 | 1000 | 0.001000 | (none,none) | (0,0) | (0,0) | -0.97990 | 1.96251 | 0.66272 | 0.01192 | 0.03108 | 0.03535 | 40.09 | 0.03745
-  5 | 0.040 | 2000 | 0.000500 | (none,none) | (0,0) | (0,0) | -1.34388 | 2.15912 | 0.47066 | 0.01904 | 0.07566 | 0.04669 | 75.86 | 0.03745
-  6 | 0.040 | 4000 | 0.000250 | (8.40,8.24) | (1,1) | (0,0) | -1.54965 | 2.26209 | 0.33391 | 0.02337 | 0.08594 | 0.03880 | 126.57 | 0.03745
-  7 | 0.040 | 8000 | 0.000125 | (6.00,6.64) | (2,2) | (2,2) | -1.66406 | 2.30705 | 0.23107 | 0.02959 | 0.09092 | 0.08249 | 185.53 | 0.02752
+Status: Onset-threshold/onset-time claims WITHDRAWN (640x1280 pending); breakout timing/energy-release conclusions WITHDRAWN.
+Table: task | v_drive | S | eta0 | first_NO (s0,s1) | max_NO (s0,s1) | end_NO | dEB_mean | int_Sin_mean | int_Peta_mean | dEK_mean | Phi_rec_mean | dPhi_max_mean | r49_mean | r89_mean | MR_late_max_mean | Jmax_mean | d_min_mean
+  0 | 0.012 | 1000 | 0.001000 | (none,none) | (0,0) | (0,0) | +0.11289 | 0.36391 | 0.36213 | 0.00365 | 0.00571 | 0.00087 | 0.00069 | 0.00073 | 0.01639 | 40.09 | 0.03745
+  1 | 0.012 | 2000 | 0.000500 | (none,none) | (0,0) | (0,0) | -0.03333 | 0.38487 | 0.24528 | 0.00222 | 0.02047 | 0.00703 | 0.00341 | 0.00603 | 0.01358 | 40.09 | 0.03745
+  2 | 0.012 | 4000 | 0.000250 | (none,none) | (0,0) | (0,0) | -0.12001 | 0.39764 | 0.16377 | 0.00258 | 0.03132 | 0.01048 | 0.00555 | 0.00955 | 0.01500 | 54.68 | 0.03745
+  3 | 0.012 | 8000 | 0.000125 | (none,none) | (0,0) | (0,0) | -0.18054 | 0.40514 | 0.10680 | 0.00283 | 0.03468 | 0.00961 | 0.00641 | 0.00905 | 0.01504 | 86.27 | 0.03745
+  4 | 0.040 | 1000 | 0.001000 | (none,none) | (0,0) | (0,0) | -0.97990 | 1.96251 | 0.66272 | 0.01192 | 0.03108 | 0.01669 | 0.00472 | 0.01270 | 0.03535 | 40.09 | 0.03745
+  5 | 0.040 | 2000 | 0.000500 | (none,none) | (0,0) | (0,0) | -1.34388 | 2.15912 | 0.47066 | 0.01904 | 0.07566 | 0.02942 | 0.01362 | 0.02707 | 0.04669 | 75.86 | 0.03745
+  6 | 0.040 | 4000 | 0.000250 | (8.40,8.24) | (1,1) | (0,0) | -1.54965 | 2.26209 | 0.33391 | 0.02337 | 0.08594 | 0.02864 | 0.01623 | 0.02626 | 0.03880 | 126.57 | 0.03745
+  7 | 0.040 | 8000 | 0.000125 | (6.00,6.64) | (2,2) | (2,2) | -1.66406 | 2.30705 | 0.23107 | 0.02959 | 0.09092 | 0.03041 | 0.01762 | 0.02542 | 0.08249 | 185.53 | 0.02752
 Invariants: E_B_0=0.950135, P_eta(0)/eta0=106.8083
-S=8000 strong/weak (v_drive 0.04 vs 0.012): Phi_rec=2.6216x, int_Peta=2.1635x, dE_K=10.4576x, MR_late_max=5.4847x
-O-point onset: tasks 0-5 none; task 6 brief single O-point (t=8.40, 8.24; exit by t=9.0); task 7 persistent pair (t=6.00, 6.64; end_NO=2)
+S=8000 strong/weak (v_drive 0.04 vs 0.012, 2-seed mean): Phi_rec=2.6216x, r_full=2.6462x, r_49=2.7504x, r_89=2.8093x, max_dPhi_dt=3.1648x, int_Peta=2.1635x, dE_K=10.4576x (legacy motional-contaminated max_M_R=5.4847x, NOT used as reconnection rate)
+Legacy 2-cell N_O (320x640, resolution/Rusanov-dependent, NOT physical onset claims): tasks 0-5 none; task 6 single O-point t=8.40, 8.24 (end_NO=0); task 7 single O-point from t=6.00 (25 samples) and t=6.64 (23 samples), second O-point ONLY at t=9.00 (1 sample) and t=8.72..9.00 (5 samples).
 
 Numerical dissipation audit (upstream c_f=1.080123, nu=5.0e-4, D_rho=2.0e-4):
   320x 640 rus=0.15 S= 4000: d_rus=2.532e-04 (1.01*eta0, 0.51*nu) d_bz=6.329e-05 (0.25*eta0)
@@ -24,14 +25,24 @@ Numerical dissipation audit (upstream c_f=1.080123, nu=5.0e-4, D_rho=2.0e-4):
   640x1280 rus=0.15 S= 8000: d_rus=1.266e-04 (1.01*eta0, 0.25*nu) d_bz=3.164e-05 (0.25*eta0)
 
 Extended Rusanov-sensitivity and S=16000 runs (320x640, v_drive=0.04, d_i=0.006, nu=5e-4, seed=31710001):
-  ext_320_S4000_rus005.json.gz   S= 4000 rus=0.05 t_on=none maxNO=0 endNO=0 Jmax=127.83 d_min=0.03745 Phi=0.08129 MR_late=0.03418 dEB=-1.64376 dEK=0.01822
-  ext_320_S8000_rus005.json.gz   S= 8000 rus=0.05 t_on=7.76 maxNO=1 endNO=1 Jmax=203.01 d_min=0.02618 Phi=0.08503 MR_late=0.04389 dEB=-1.76475 dEK=0.02297
-  ext_320_S8000_rus000.json.gz   S= 8000 rus=0.00 t_on=8.40 maxNO=1 endNO=1 Jmax=217.95 d_min=0.02564 Phi=0.08301 MR_late=0.05150 dEB=-1.85330 dEK=0.08581
-  ext_320_S16000_rus005.json.gz  S=16000 rus=0.05 t_on=4.48 maxNO=5 endNO=4 Jmax=262.07 d_min=0.02200 Phi=0.11481 MR_late=0.21009 dEB=-1.78335 dEK=0.03937
+  ext_320_S4000_rus005.json.gz   S= 4000 rus=0.05 leg_t_on=none maxNO=0 endNO=0 Jmax=127.83 Phi=0.08129 dPhi_max=0.02871@9.00 MR_late=0.03418 dEB=-1.64376 dEK=0.01822
+  ext_320_S8000_rus005.json.gz   S= 8000 rus=0.05 leg_t_on=7.76 maxNO=1 endNO=1 Jmax=203.01 Phi=0.08503 dPhi_max=0.03243@9.00 MR_late=0.04389 dEB=-1.76475 dEK=0.02297
+  ext_320_S8000_rus000.json.gz   S= 8000 rus=0.00 leg_t_on=8.40 maxNO=1 endNO=1 Jmax=217.95 Phi=0.08301 dPhi_max=0.03483@9.00 MR_late=0.05150 dEB=-1.85330 dEK=0.08581
+  ext_320_S16000_rus005.json.gz  S=16000 rus=0.05 leg_t_on=4.48 maxNO=5 endNO=4 Jmax=262.07 Phi=0.11481 dPhi_max=0.04606@8.72 MR_late=0.21009 dEB=-1.78335 dEK=0.03937
 
-Reduced two-sheet breakout ODE (illustrative only, NOT full 2.5D multipolar MHD):
-  no_plasmoid   : t_rise=22.16, t_half_E=33.24, Phi_fl_final=1.2032
-  S8k_rus005_s0 : t_rise=22.16, t_half_E=28.54, Phi_fl_final=2.7585
-  S8k_rus015_s0 : t_rise=22.16, t_half_E=26.90, Phi_fl_final=3.2684
-  S16k_rus005_s0: t_rise=22.16, t_half_E=23.55, Phi_fl_final=12.3580
+Diagnostic reruns (bit-identical to archive, x_c=+0.0015625, dominant X-point E_z & persistence extrema):
+  diag_S8000_v012_r015.json.gz   ez_domX=0.01192@t=9.00,y=-0.8953 (res=+0.0106,hall=+0.0002,mot=+0.0012) dPhi=0.00983@9.00 | MR=0.01493@t=9.00,y=-0.4766 (mot=67.2%) | p5e5_max=(3,2)
+  diag_S4000_v04_r015.json.gz    ez_domX=0.03371@t=9.00,y=+0.5953 (res=+0.0313,hall=+0.0002,mot=+0.0021) dPhi=0.02835@9.00 | MR=0.03406@t=9.00,y=+0.4734 (mot=18.0%) | p5e5_max=(2,1)
+  diag_S4000_v04_r005.json.gz    ez_domX=0.03363@t=9.00,y=+0.5547 (res=+0.0318,hall=+0.0004,mot=+0.0015) dPhi=0.02871@9.00 | MR=0.03418@t=9.00,y=+0.4297 (mot=38.1%) | p5e5_max=(2,1)
+  diag_S8000_v04_r015.json.gz    ez_domX=0.03056@t=9.00,y=-0.3109 (res=+0.0212,hall=+0.0017,mot=+0.0076) dPhi=0.02669@9.00 | MR=0.05214@t=6.32,y=-0.9984 (mot=85.5%) | p5e5_max=(4,3)
+  diag_S8000_v04_r005.json.gz    ez_domX=0.03565@t=9.00,y=-0.3703 (res=+0.0248,hall=+0.0021,mot=+0.0087) dPhi=0.03243@9.00 | MR=0.04389@t=9.00,y=-0.6609 (mot=52.2%) | p5e5_max=(3,2)
+  diag_S16000_v04_r005.json.gz   ez_domX=0.04799@t=8.72,y=-0.5047 (res=+0.0162,hall=+0.0061,mot=+0.0257) dPhi=0.04606@8.72 | MR=0.21009@t=8.80,y=-0.7422 (mot=69.7%) | p5e5_max=(5,6)
+Corrected dominant-X / dPhi ratios (seed 31710001):
+  S=8000 v=0.04/0.012 (rus=0.15): ez_domX=2.5634x, max_dPhi_dt=2.7143x
+  S=16000/S=8000 (v=0.04, rus=0.05): ez_domX=1.3460x, max_dPhi_dt=1.4202x
+  S=16000/S=4000 (v=0.04, rus=0.05): ez_domX=1.4267x, max_dPhi_dt=1.6044x
+
+Matched-inflow (v_drive=0.04, rus=0.05) illustrative ODE sensitivity (both sheets; NOT a physical timing claim):
+  ez_domX    : S4k(no-pl) t_rise=10.39,t_half_E=14.86,Phi=2.6907 | S8k t_rise=10.30,t_half_E=14.86,Phi=2.8193 | S16k t_rise=8.90,t_half_E=13.97,Phi=3.6683
+  max_dPhi_dt: S4k(no-pl) t_rise=12.04,t_half_E=17.41,Phi=2.2965 | S8k t_rise=11.67,t_half_E=17.41,Phi=2.5295 | S16k t_rise=9.55,t_half_E=15.55,Phi=3.4680
 STATUS: PASS

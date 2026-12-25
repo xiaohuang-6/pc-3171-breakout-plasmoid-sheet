@@ -1,15 +1,22 @@
 {
   "problem_id": "PC-3171",
   "slug": "pc-3171-breakout-plasmoid-sheet",
-  "title": "Single-sheet resistivity and inflow sensitivity for plasmoid onset and energy partition in 2.5D Hall-resistive MHD (PC-3171)",
+  "title": "Single-sheet resistivity and inflow sensitivity for reconnection rate and energy partition in 2.5D Hall-resistive MHD (PC-3171)",
   "status": "partially_resolved",
   "verification": "reproducible_stdlib_checker",
+  "pc3171_quantity_constrained": "Single-sheet normalized reconnection rate (dominant-X-point E_z(x_c, y_X) and reconnected-flux growth rate dPhi_rec/dt with reference point x_c = +0.5*dx = 0.0015625) and magnetic-to-plasma energy partition as functions of Lundquist number S and converging inflow v_drive, which parameterize the reconnection-rate input to an individual breakout or flare current sheet.",
+  "withdrawn_claims": [
+    "Plasmoid onset-threshold and onset-time claims at S=4000, 8000 (withdrawn pending 640x1280 refinement; presented strictly as resolution- and Rusanov-dependent 320x640 observations).",
+    "Earlier description of task 7 (S=8000, v_drive=0.04) as a 'persistent pair' from t=6.00/6.64 (corrected: single O-point from t=6.00/6.64; second O-point appears only at t=9.00/8.72).",
+    "M_R = max_y |E_z(0,y)| used as a reconnection rate and its derived 5.48x and 4.79x ratios (replaced by dominant-X-point E_z(x_c, y_X) and dPhi_rec/dt).",
+    "Reduced two-sheet breakout timing (t_rise, t_half_E) and energy-release (-29.2%, 10.3x) conclusions (withdrawn: earlier baseline mismatched v_drive=0.012 vs 0.04, used motional-contaminated M_R, and restricted plasmoids to the flare sheet)."
+  ],
   "scope_limits": [
-    "Isolates a single 2.5D Harris current sheet with fixed ion inertial length d_i=0.006, zero guide field bg=0, zero anomalous resistivity, and zero hyper-resistivity.",
-    "Does not model global multipolar magnetic breakout geometry, two-sheet (breakout plus flare) feedback, rising core flux rope dynamics, coronal eruption onset timing, or CME/SEP acceleration.",
+    "Strictly a single-sheet 2.5D Harris current-sheet study with fixed ion inertial length d_i=0.006, zero guide field bg=0, zero anomalous resistivity, and zero hyper-resistivity.",
+    "Does not model global multipolar magnetic breakout geometry, two-sheet coupling, rising core flux rope dynamics, coronal eruption onset timing, or CME/SEP acceleration.",
     "Driven open-boundary domain: energy_drift reflects net Poynting/enthalpy flux across x=+-Lx/2 minus outflow and dissipation, not closed-system energy error.",
     "Recorded P_B_peak occurs at t=0.08 in all 16 runs and represents the initial Harris-sheet Ohmic diffusion transient rather than a plasmoid-driven impulsive flare peak.",
-    "Two random seeds per (v_drive, S) point in original 320x640 runs; refined 640x1280 runs at S=4000, 8000 remain queued and not yet complete. Exact O-point onset/counts at 320x640 are sensitive to Rusanov/d_bz stabilization (S=4000 drops 1->0 at rus=0.05; S=8000 shifts t_on 6.00->7.76->8.40 and max_N_O 2->1->1 across rus=0.15->0.05->0.00)."
+    "Refined 640x1280 runs at S=4000, 8000 remain queued/pending; 320x640 legacy 2-cell O-point onset/counts depend strongly on Rusanov/d_bz stabilization (S=4000 drops 1->0 at rus=0.05; S=8000 shifts t_on 6.00->7.76->8.40 and max_N_O 2->1->1 across rus=0.15->0.05->0.00)."
   ],
   "numerical_dissipation_and_extensions": {
     "upstream_cf": 1.080123,
@@ -18,30 +25,37 @@
     "d_rus_320_r005": 8.43846e-5,
     "d_bz_320_r005": 2.10962e-5,
     "d_rus_640_r015": 1.26577e-4,
-    "S4000_rus005_max_NO": 0,
-    "S8000_rus005_max_NO": 1,
-    "S8000_rus005_t_on": 7.76,
-    "S8000_rus000_max_NO": 1,
-    "S8000_rus000_t_on": 8.40,
-    "S16000_rus005_max_NO": 5,
-    "S16000_rus005_end_NO": 4,
-    "S16000_rus005_t_on": 4.48,
-    "S16000_rus005_MR_peak": 0.210088,
+    "S4000_rus005_legacy_max_NO": 0,
+    "S8000_rus005_legacy_max_NO": 1,
+    "S8000_rus005_legacy_t_on": 7.76,
+    "S8000_rus000_legacy_max_NO": 1,
+    "S8000_rus000_legacy_t_on": 8.40,
+    "S16000_rus005_legacy_max_NO": 5,
+    "S16000_rus005_legacy_end_NO": 4,
+    "S16000_rus005_legacy_t_on": 4.48,
+    "S16000_rus005_ez_domX_peak": 0.04799,
+    "S16000_rus005_dPhi_max": 0.04606,
+    "S16000_rus005_legacy_MR_peak_motional_contaminated": 0.210088,
     "grid_640x1280_status": "queued_pending"
   },
   "key_metrics": {
     "E_B_0": 0.950135,
     "P_eta_0_over_eta0": 106.8083,
     "S8000_phi_rec_ratio_strong_over_weak": 2.6216,
+    "S8000_rfull_ratio_strong_over_weak": 2.6462,
+    "S8000_dPhi_max_ratio_strong_over_weak_2seed": 3.1648,
+    "S8000_ez_domX_ratio_strong_over_weak_s0": 2.5630,
+    "S16k_over_S8k_ez_domX_r005_s0": 1.3461,
+    "S16k_over_S8k_dPhi_max_r005_s0": 1.4202,
     "S8000_int_Peta_ratio_strong_over_weak": 2.1635,
-    "S8000_dEK_ratio_strong_over_weak": 10.4576,
-    "S8000_MR_late_max_ratio_strong_over_weak": 5.4847
+    "S8000_dEK_ratio_strong_over_weak": 10.4576
   },
-  "o_point_onset": {
-    "weak_inflow_v012_S1000_to_S8000": "none (max_N_O = 0 across all 8 runs)",
-    "strong_inflow_v04_S1000_S2000": "none (max_N_O = 0 across all 4 runs)",
-    "strong_inflow_v04_S4000": "transient single O-point: first appearance t = 8.40 (seed 31710001), 8.24 (seed 31710098); max_N_O = 1; end_N_O = 0",
-    "strong_inflow_v04_S8000": "persistent pair of O-points: first appearance t = 6.00 (seed 31710001), 6.64 (seed 31710098); max_N_O = 2; end_N_O = 2"
+  "legacy_320x640_o_point_observations": {
+    "note": "Resolution- and Rusanov-dependent 320x640 legacy 2-cell diagnostic observations only; NOT established onset thresholds or onset times.",
+    "weak_inflow_v012_S1000_to_S8000": "none (legacy max_N_O = 0 across all 8 runs; persistence tau=5e-5 detects smooth seeded primary X/O-points and late secondary island at S=8000)",
+    "strong_inflow_v04_S1000_S2000": "none (legacy max_N_O = 0 across all 4 runs)",
+    "strong_inflow_v04_S4000": "rus=0.15: transient single O-point at t=8.40 (s0), 8.24 (s1), end_N_O=0; disappears (max_N_O=0) at rus=0.05 (s0)",
+    "strong_inflow_v04_S8000": "rus=0.15: single O-point from t=6.00 (s0, 25 samples through 8.96) and t=6.64 (s1, 23 samples through 8.64); second O-point appears only at t=9.00 (s0, 1 sample) and t=8.72..9.00 (s1, 5 samples). At rus=0.05: single O-point from t=7.76 (end_N_O=1); at rus=0.00: single O-point from t=8.40 (end_N_O=1)."
   },
   "references": [
     {
